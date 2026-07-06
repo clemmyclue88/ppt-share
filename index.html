@@ -27,7 +27,6 @@
     <a href="#s5" class="dots__item" data-label="技巧① Prompt"><span></span></a>
     <a href="#s6" class="dots__item" data-label="技巧② goal / loop"><span></span></a>
     <a href="#s7" class="dots__item" data-label="技巧③ 10-80-10"><span></span></a>
-    <a href="#s8" class="dots__item" data-label="結語"><span></span></a>
   </nav>
 
   <main class="deck" id="deck">
@@ -57,7 +56,7 @@
     <section class="slide" id="s2" data-index="2">
       <div class="slide__inner">
         <header class="head reveal">
-          <span class="head__num">02 <i>/ 08</i></span>
+          <span class="head__num">02 <i>/ 07</i></span>
           <h2 class="head__title">使用量</h2>
           <p class="head__sub">這個月的額度，實際用到哪裡</p>
         </header>
@@ -105,7 +104,7 @@
     <section class="slide" id="s3" data-index="3">
       <div class="slide__inner">
         <header class="head reveal">
-          <span class="head__num">03 <i>/ 08</i></span>
+          <span class="head__num">03 <i>/ 07</i></span>
           <h2 class="head__title">應用範圍</h2>
           <p class="head__sub">主要落在三個方向</p>
         </header>
@@ -175,82 +174,54 @@
     </section>
 
     <!-- ===== S5 · 技巧① Prompt 新模型 ===== -->
-    <section class="slide slide--wide" id="s5" data-index="5">
+    <section class="slide" id="s5" data-index="5">
       <div class="slide__inner">
         <header class="head reveal">
-          <span class="head__num">05 <i>/ 08</i></span>
-          <h2 class="head__title">技巧① 對新模型說話的方式變了</h2>
-          <p class="head__sub">從「下指令」變成「定標準」——四個要改掉的舊習慣</p>
+          <span class="head__num">05 <i>/ 07</i></span>
+          <h2 class="head__title">技巧① 新模型的 prompt，讓 AI 自己改</h2>
+          <p class="head__sub">規則不用死背——把官方文件丟給 AI，請它改寫你的 prompt</p>
         </header>
 
-        <div class="ps ps--compact">
-          <article class="ps__row reveal">
-            <span class="ps__n">1</span>
-            <div class="ps__problem">
-              <span class="ps__tag ps__tag--p">以前</span>
-              <h3 class="ps__title">給一步一步的操作清單</h3>
-              <p class="ps__desc">照舊模型的習慣，把每個步驟寫死。</p>
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="card__icon" data-tone="indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </div>
-            <div class="ps__solution">
-              <span class="ps__tag ps__tag--s">現在</span>
-              <ul class="ps__list">
-                <li>給<b>目標＋驗收標準</b>，讓它自己決定怎麼做</li>
-                <li>官方明講：舊指令對新模型太瑣碎，反而降品質</li>
-              </ul>
-            </div>
+            <h3 class="card__title">官方出了新說明書<span class="card__tag">STEP 1</span></h3>
+            <ul class="card__list">
+              <li>Anthropic 官方文件《Prompting Claude Fable 5》</li>
+              <li>新模型說話方式變了：很多舊寫法已經失效、甚至反效果</li>
+            </ul>
           </article>
 
-          <article class="ps__row reveal">
-            <span class="ps__n">2</span>
-            <div class="ps__problem">
-              <span class="ps__tag ps__tag--p">以前</span>
-              <h3 class="ps__title">用抽象形容詞描述品味</h3>
-              <p class="ps__desc">「要專業」「有質感」「避免 AI 味」。</p>
+          <article class="card reveal">
+            <div class="card__icon" data-tone="teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
             </div>
-            <div class="ps__solution">
-              <span class="ps__tag ps__tag--s">現在</span>
-              <ul class="ps__list">
-                <li>改用<b>負面表列</b>：「絕對不要用『不是 A 而是 B』句型」</li>
-                <li>黑名單比正面形容有效得多</li>
-              </ul>
-            </div>
+            <h3 class="card__title">文件丟給 AI<span class="card__tag">STEP 2</span></h3>
+            <ul class="card__list">
+              <li>不用自己讀完背熟</li>
+              <li>把文件連結＋你的舊 prompt 一起貼給 Claude</li>
+            </ul>
           </article>
 
-          <article class="ps__row reveal">
-            <span class="ps__n">3</span>
-            <div class="ps__problem">
-              <span class="ps__tag ps__tag--p">以前</span>
-              <h3 class="ps__title">只丟需求本身</h3>
-              <p class="ps__desc">一句話需求，讓它自己猜意圖。</p>
+          <article class="card reveal">
+            <div class="card__icon" data-tone="violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
             </div>
-            <div class="ps__solution">
-              <span class="ps__tag ps__tag--s">現在</span>
-              <ul class="ps__list">
-                <li>連<b>意圖</b>一起給：為誰做、為什麼要、成果拿來幹嘛</li>
-                <li>它懂目的，就會自己補上你沒想到的細節</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="ps__row reveal">
-            <span class="ps__n">4</span>
-            <div class="ps__problem">
-              <span class="ps__tag ps__tag--p">以前</span>
-              <h3 class="ps__title">讓它直接動手做到底</h3>
-              <p class="ps__desc">一路做完才發現方向錯了。</p>
-            </div>
-            <div class="ps__solution">
-              <span class="ps__tag ps__tag--s">現在</span>
-              <ul class="ps__list">
-                <li>先要它把<b>規劃寫成文件</b>，人確認後才執行</li>
-                <li>複雜任務讓它開 subagents 分頭處理</li>
-              </ul>
-            </div>
+            <h3 class="card__title">讓它照文件改寫<span class="card__tag">STEP 3</span></h3>
+            <ul class="card__list">
+              <li>「照這份文件，把這個 prompt 改成適合新模型的版本」</li>
+              <li>順便請它說明改了哪裡、為什麼</li>
+            </ul>
           </article>
         </div>
 
         <p class="usage__note reveal">
-          出處：Anthropic 官方文件 <b>《Prompting Claude Fable 5》</b>——官方建議：為舊模型寫的 prompt 和 skill，值得全部重新檢視。
+          官方也建議：為舊模型寫的 prompt 和 skill <b>值得全部重新檢視</b>——例如步驟寫太死、只用抽象形容詞，對新模型都是反效果。
+        </p>
+        <p class="usage__note usage__note--teal reveal">
+          我的用法：舊的 prompt 範本和 skills，全部丟給它<b>照官方文件翻新一輪</b>。
         </p>
       </div>
     </section>
@@ -259,7 +230,7 @@
     <section class="slide slide--wide" id="s6" data-index="6">
       <div class="slide__inner">
         <header class="head reveal">
-          <span class="head__num">06 <i>/ 08</i></span>
+          <span class="head__num">06 <i>/ 07</i></span>
           <h2 class="head__title">技巧② <code>/goal</code> 與 <code>/loop</code></h2>
           <p class="head__sub">讓 AI 自己跑的兩個指令——有人靠它讓 agent 連跑 27 小時</p>
         </header>
@@ -335,7 +306,7 @@
     <section class="slide slide--wide" id="s7" data-index="7">
       <div class="slide__inner">
         <header class="head reveal">
-          <span class="head__num">07 <i>/ 08</i></span>
+          <span class="head__num">07 <i>/ 07</i></span>
           <h2 class="head__title">技巧③ 10-80-10 法則</h2>
           <p class="head__sub">把任務切三段，讓對的模型（和對的人）做對的事</p>
         </header>
@@ -393,22 +364,6 @@
         <p class="usage__note usage__note--teal reveal">
           實例：半夜讓便宜模型寫功能，早上用最強模型 code review——它抓得出「強制登出可能導致資料外洩」這種深層問題。
         </p>
-      </div>
-    </section>
-
-    <!-- ===== S8 · 結語 ===== -->
-    <section class="slide slide--closing" id="s8" data-index="8">
-      <span class="blob blob--indigo" aria-hidden="true"></span>
-      <span class="blob blob--teal" aria-hidden="true"></span>
-      <div class="slide__inner closing">
-        <svg class="closing__quote reveal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
-        <blockquote class="closing__quote-text reveal">
-          AI 能跑完中間的 <span class="grad">80%</span>，<br />
-          但起點與終點，<br />
-          <em>由你決定。</em>
-        </blockquote>
-        <p class="closing__thanks reveal">謝謝！想試 <code>/goal</code>、<code>/loop</code> 的，歡迎會後找我聊。</p>
-        <p class="closing__sign reveal"><strong>Clementine</strong><span class="sep">｜</span>原力 The Force</p>
       </div>
     </section>
 
