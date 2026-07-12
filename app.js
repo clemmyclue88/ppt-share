@@ -2,51 +2,56 @@
 (function () {
   "use strict";
 
+  // JS 有跑起來才啟用進場動畫的初始隱藏（見 styles.css 的 .js .reveal）
+  document.documentElement.classList.add("js");
+
   const deck = document.getElementById("deck");
   const bar = document.getElementById("progressBar");
   const slides = Array.from(document.querySelectorAll(".slide"));
   const dots = Array.from(document.querySelectorAll(".dots__item"));
   let current = 0;
-  let ticking = false;
 
-  // ---- 進度條（依捲動位置）----
-  function updateProgress() {
+  // ---- 目前段落偵測：以捲動位置為準（確定性，不依賴 IntersectionObserver）----
+  function setActive(idx) {
+    current = idx;
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === idx); });
+    dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
+  }
+
+  function nearestSlide() {
+    // 以視窗中線落在哪一頁判定
+    const mid = deck.scrollTop + deck.clientHeight / 2;
+    let best = 0;
+    for (let i = 0; i < slides.length; i++) {
+      if (slides[i].offsetTop <= mid) best = i;
+    }
+    return best;
+  }
+
+  function onScroll() {
     const max = deck.scrollHeight - deck.clientHeight;
     const pct = max > 0 ? (deck.scrollTop / max) * 100 : 0;
     bar.style.width = pct.toFixed(2) + "%";
-    ticking = false;
+    const idx = nearestSlide();
+    if (idx !== current) setActive(idx);
   }
-  deck.addEventListener(
-    "scroll",
-    function () {
-      if (!ticking) {
-        window.requestAnimationFrame(updateProgress);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
+  // handler 很輕（讀已快取的版面數值＋條件式改 class），直接執行比 rAF 節流可靠
+  deck.addEventListener("scroll", onScroll, { passive: true });
 
-  // ---- 目前段落偵測：高亮導覽點 + 觸發進場 ----
-  const io = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        const idx = slides.indexOf(entry.target);
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          current = idx;
-          slides.forEach(function (s, i) { s.classList.toggle("is-active", i === idx); });
-          dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
-        }
-      });
-    },
-    { root: deck, threshold: [0.5] }
-  );
-  slides.forEach(function (s) { io.observe(s); });
+  // 後備輪詢：scroll 事件在某些環境（背景分頁、被節流的 webview）不會發射，
+  // 用低頻計時器補判，確保目前頁面一定會亮起來
+  let lastTop = -1;
+  setInterval(function () {
+    if (deck.scrollTop !== lastTop) {
+      lastTop = deck.scrollTop;
+      onScroll();
+    }
+  }, 250);
 
-  // 首屏立即啟用（避免載入時還沒觸發 observer）
-  slides[0].classList.add("is-active");
-  dots[0].classList.add("is-active");
-  updateProgress();
+  // 首屏立即啟用；圖片載入完成後版面會位移，重算一次
+  setActive(nearestSlide());
+  onScroll();
+  window.addEventListener("load", function () { setActive(nearestSlide()); });
 
   // ---- 平滑跳至指定段落 ----
   function goTo(i) {

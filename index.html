@@ -12,7 +12,7 @@
   <meta property="og:description" content="使用量 · 應用範圍 · 三個實用技巧 — by Clementine ｜ 原力 The Force" />
   <meta property="og:locale" content="zh_TW" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20260712d" />
 </head>
 <body>
   <!-- 頂部進度條 -->
@@ -23,10 +23,10 @@
     <a href="#s1" class="dots__item" data-label="封面"><span></span></a>
     <a href="#s2" class="dots__item" data-label="使用量"><span></span></a>
     <a href="#s3" class="dots__item" data-label="應用範圍"><span></span></a>
-    <a href="#s4" class="dots__item" data-label="實用技巧"><span></span></a>
-    <a href="#s5" class="dots__item" data-label="技巧① Prompt"><span></span></a>
-    <a href="#s6" class="dots__item" data-label="技巧② goal / loop"><span></span></a>
-    <a href="#s7" class="dots__item" data-label="技巧③ 10-80-10"><span></span></a>
+    <a href="#s4" class="dots__item" data-label="認知邊界"><span></span></a>
+    <a href="#s5" class="dots__item" data-label="兩種做法"><span></span></a>
+    <a href="#s6" class="dots__item" data-label="Handover"><span></span></a>
+    <a href="#s7" class="dots__item" data-label="10-80-10"><span></span></a>
   </nav>
 
   <main class="deck" id="deck">
@@ -39,7 +39,7 @@
         <p class="hero__eyebrow reveal">MONTHLY AI SHARING</p>
         <h1 class="hero__title reveal">Claude</h1>
         <p class="hero__subtitle reveal">使用心得分享</p>
-        <p class="hero__tagline reveal">日常怎麼用<span class="dot">·</span>三個實用技巧<span class="dot">·</span>約 15 分鐘</p>
+        <p class="hero__tagline reveal">日常怎麼用<span class="dot">·</span>省額度的兩種做法<span class="dot">·</span>約 15 分鐘</p>
         <p class="hero__meta reveal">
           <strong>Clementine</strong>
           <span class="sep">｜</span>原力 The Force
@@ -64,11 +64,8 @@
         <div class="usage">
           <figure class="shot reveal">
             <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="shot__placeholder">
-              <b>📷 使用量截圖待補</b>
-              <span>報告前一週擷取 Claude 用量面板，替換此區塊</span>
-            </div>
-            <figcaption>實際用量截圖（報告當週）</figcaption>
+            <img src="./assets/usage.jpg" alt="Claude 用量面板：Current session 100%、每週 All models 32%、Fable 45%" loading="lazy" />
+            <figcaption>實際用量截圖（報告當週 · Team 方案）</figcaption>
           </figure>
 
           <div class="usage__stats">
@@ -77,8 +74,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
               </div>
               <div class="stat__body">
-                <p class="stat__label">每個 Session（5 小時）</p>
-                <p class="stat__value"><b>—%</b>（截圖後更新）</p>
+                <p class="stat__label">目前 Session（5 小時）</p>
+                <p class="stat__value"><b>100%</b> 已用完</p>
               </div>
             </div>
 
@@ -88,12 +85,12 @@
               </div>
               <div class="stat__body">
                 <p class="stat__label">每週用量</p>
-                <p class="stat__value"><b>—%</b>（截圖後更新）</p>
+                <p class="stat__value">All models <b>32%</b>　·　Fable <b>45%</b></p>
               </div>
             </div>
 
             <p class="usage__note reveal">
-              數據以報告當週實際截圖為準，這裡先保留版位。
+              截圖是禮拜二拍的。週額度週日凌晨才重置，兩天就燒掉三成，這個速度撐不到下次重置，所以才要談省額度的做法。
             </p>
           </div>
         </div>
@@ -138,176 +135,140 @@
             <div class="card__icon" data-tone="violet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
             </div>
-            <h3 class="card__title">其他<span class="card__tag">研究</span></h3>
+            <h3 class="card__title">技術研究與實踐<span class="card__tag">本月重點</span></h3>
             <ul class="card__list">
-              <li>AI 技術研究與實踐</li>
-              <li>本月主題：新模型 prompting、<code>/goal</code> 與 <code>/loop</code>、10-80-10</li>
+              <li>追新觀念、新工法，自己動手驗證，有效才帶回工作流</li>
+              <li>這個月：Context 控管、Handover、10-80-10</li>
             </ul>
           </article>
         </div>
-
-        <p class="usage__note usage__note--teal reveal">
-          「AI 技術研究與實踐」這個月的產出，就是接下來的<b>三個實用技巧</b>。
-        </p>
       </div>
     </section>
 
-    <!-- ===== S4 · 實用技巧（章節頁） ===== -->
-    <section class="slide slide--hero" id="s4" data-index="4">
-      <span class="blob blob--indigo" aria-hidden="true"></span>
-      <span class="blob blob--teal" aria-hidden="true"></span>
-      <div class="slide__inner hero">
-        <p class="hero__eyebrow reveal">PRACTICAL TIPS</p>
-        <h1 class="hero__title reveal">3 個技巧</h1>
-        <p class="hero__subtitle reveal">這個月的實戰筆記</p>
-        <p class="hero__tagline reveal">怎麼說話<span class="dot">·</span>怎麼放手<span class="dot">·</span>怎麼跑得省</p>
-        <p class="hero__meta reveal">
-          ① 對新模型說話的方式變了
-          <span class="sep">｜</span>② <code>/goal</code> 與 <code>/loop</code>
-          <span class="sep">｜</span>③ 10-80-10 法則
-        </p>
+    <!-- ===== S4 · 認知邊界：Context Window ===== -->
+    <section class="slide slide--wide" id="s4" data-index="4">
+      <div class="slide__inner">
+        <header class="head reveal">
+          <span class="head__num">04 <i>/ 07</i></span>
+          <h2 class="head__title">認知邊界：避開 Context Window 的「遲鈍區」</h2>
+          <p class="head__sub">對話越長，模型越笨。注意力是有限的預算</p>
+        </header>
+
+        <figure class="bigshot reveal">
+          <img src="./assets/context-window.jpg" alt="認知邊界圖：注意力能量條從聰明區（0–120k tokens，高專注、強關聯、深度推理）過渡到遲鈍區（注意力渙散、邏輯崩潰、低劣產出），下方是預算觀念與行動指南，底部為工程鐵則" />
+          <figcaption>出自 NotebookLM 簡報《AI Engineering Blueprint》</figcaption>
+        </figure>
       </div>
-      <a href="#s5" class="scroll-hint" aria-label="向下捲動">
-        <span>SCROLL</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-      </a>
     </section>
 
-    <!-- ===== S5 · 技巧① Prompt 新模型 ===== -->
+    <!-- ===== S5 · 兩種做法總覽 ===== -->
     <section class="slide" id="s5" data-index="5">
       <div class="slide__inner">
         <header class="head reveal">
           <span class="head__num">05 <i>/ 07</i></span>
-          <h2 class="head__title">技巧① 新模型的 prompt，讓 AI 自己改</h2>
-          <p class="head__sub">規則不用死背——把官方文件丟給 AI，請它改寫你的 prompt</p>
-        </header>
-
-        <div class="grid grid--3">
-          <article class="card reveal">
-            <div class="card__icon" data-tone="indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-            </div>
-            <h3 class="card__title">官方出了新說明書<span class="card__tag">STEP 1</span></h3>
-            <ul class="card__list">
-              <li>Anthropic 官方文件《Prompting Claude Fable 5》</li>
-              <li>新模型說話方式變了：很多舊寫法已經失效、甚至反效果</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon" data-tone="teal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            </div>
-            <h3 class="card__title">文件丟給 AI<span class="card__tag">STEP 2</span></h3>
-            <ul class="card__list">
-              <li>不用自己讀完背熟</li>
-              <li>把文件連結＋你的舊 prompt 一起貼給 Claude</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon" data-tone="violet">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-            </div>
-            <h3 class="card__title">讓它照文件改寫<span class="card__tag">STEP 3</span></h3>
-            <ul class="card__list">
-              <li>「照這份文件，把這個 prompt 改成適合新模型的版本」</li>
-              <li>順便請它說明改了哪裡、為什麼</li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="usage__note reveal">
-          官方也建議：為舊模型寫的 prompt 和 skill <b>值得全部重新檢視</b>——例如步驟寫太死、只用抽象形容詞，對新模型都是反效果。
-        </p>
-        <p class="usage__note usage__note--teal reveal">
-          我的用法：舊的 prompt 範本和 skills，全部丟給它<b>照官方文件翻新一輪</b>。
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== S6 · 技巧② /goal 與 /loop ===== -->
-    <section class="slide slide--wide" id="s6" data-index="6">
-      <div class="slide__inner">
-        <header class="head reveal">
-          <span class="head__num">06 <i>/ 07</i></span>
-          <h2 class="head__title">技巧② <code>/goal</code> 與 <code>/loop</code></h2>
-          <p class="head__sub">讓 AI 自己跑的兩個指令——有人靠它讓 agent 連跑 27 小時</p>
+          <h2 class="head__title">想控管 Context，又想用最強模型？</h2>
+          <p class="head__sub">最強模型的額度貴又緊，我的 session 常常見底。有兩種做法可以兼顧</p>
         </header>
 
         <div class="grid grid--2">
           <article class="card reveal">
             <div class="card__icon" data-tone="indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             </div>
-            <h3 class="card__title"><code>/goal</code><span class="card__tag">跑到終點就停</span></h3>
+            <h3 class="card__title">做法① Handover<span class="card__tag">萃取大腦</span></h3>
             <ul class="card__list">
-              <li>內建「實作者＋評審」雙角色，評審不點頭就繼續疊代</li>
-              <li>治好模型「做一半就想總結收工」的下班心態</li>
-              <li>適合：有明確終點的大任務（重構、除錯到測試全過）</li>
+              <li>請最強模型把它的思考方式寫成「交接文件」</li>
+              <li>便宜模型讀了文件，繼承這套腦袋</li>
+              <li>適合日常大量工作，寫一次就能一直用</li>
             </ul>
           </article>
 
           <article class="card reveal">
             <div class="card__icon" data-tone="teal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </div>
-            <h3 class="card__title"><code>/loop</code><span class="card__tag">不會停的循環</span></h3>
+            <h3 class="card__title">做法② 10-80-10<span class="card__tag">只用刀刃</span></h3>
             <ul class="card__list">
-              <li>找事 <span class="arrow">→</span> 執行 <span class="arrow">→</span> 檢查 <span class="arrow">→</span> 記錄 <span class="arrow">→</span> 再來一次</li>
-              <li>要設觸發間隔與停止條件（每 N 分鐘、最多 N 次）</li>
-              <li>適合：監控、定期簡報、過夜自動開發</li>
+              <li>頭尾各 10%（規劃、審查）才用最強模型</li>
+              <li>中間 80% 的執行交給便宜模型</li>
+              <li>適合單一大型任務，像開發、研究、長文</li>
             </ul>
           </article>
         </div>
 
-        <p class="subhead reveal">寫好 <code>/goal</code> 的五個必備欄位</p>
-
-        <div class="grid grid--5">
-          <article class="step reveal">
-            <span class="step__n">1</span>
-            <span class="step__en">Outcome</span>
-            <span class="step__zh">結果</span>
-            <p class="step__desc">完成時是什麼狀態</p>
-          </article>
-          <article class="step reveal">
-            <span class="step__n">2</span>
-            <span class="step__en">Verification</span>
-            <span class="step__zh">驗證</span>
-            <p class="step__desc">怎麼證明真的完成</p>
-          </article>
-          <article class="step reveal">
-            <span class="step__n">3</span>
-            <span class="step__en">Constraint</span>
-            <span class="step__zh">限制</span>
-            <p class="step__desc">什麼絕對不能動</p>
-          </article>
-          <article class="step reveal">
-            <span class="step__n">4</span>
-            <span class="step__en">Iteration</span>
-            <span class="step__zh">疊代</span>
-            <p class="step__desc">每輪要記錄什麼</p>
-          </article>
-          <article class="step reveal">
-            <span class="step__n">5</span>
-            <span class="step__en">Error</span>
-            <span class="step__zh">求救</span>
-            <p class="step__desc">卡到什麼程度停下來問人</p>
-          </article>
-        </div>
-
-        <p class="usage__note usage__note--amber reveal">
-          反例：目標寫「把專案改好一點」<span class="arrow">→</span> 5 分鐘就收工；驗證標準有漏洞 <span class="arrow">→</span> 無限鬼打牆，<b>燒光額度</b>。
+        <p class="usage__note usage__note--teal reveal">
+          兩種做法的邏輯相同：<b>付錢買的是最強模型的腦，不是它的打字</b>。token 花在能改變結果的地方就好。
         </p>
       </div>
     </section>
 
-    <!-- ===== S7 · 技巧③ 10-80-10 ===== -->
+    <!-- ===== S6 · 做法① Handover ===== -->
+    <section class="slide" id="s6" data-index="6">
+      <div class="slide__inner">
+        <header class="head reveal">
+          <span class="head__num">06 <i>/ 07</i></span>
+          <h2 class="head__title">做法① Handover：萃取最強大腦的洞見</h2>
+          <p class="head__sub">像資深前輩離職前的交接：把怎麼思考寫下來，留給接手的人</p>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="card__icon" data-tone="indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </div>
+            <h3 class="card__title">開口要文件<span class="card__tag">STEP 1</span></h3>
+            <ul class="card__list">
+              <li>對最強模型說：「我快沒有你的額度了，幫接手你的模型寫一份完整交接文件」</li>
+              <li>指定寫法：像退休資深分析師的 brain-dump，不是規則清單</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" data-tone="teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            </div>
+            <h3 class="card__title">它寫下思考方式<span class="card__tag">STEP 2</span></h3>
+            <ul class="card__list">
+              <li>怎麼解讀需求背後的真正目的</li>
+              <li>怎麼拆解問題、怎麼驗證而不是憑感覺</li>
+              <li>怎麼溝通結論、送出前怎麼自我審查</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" data-tone="violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            </div>
+            <h3 class="card__title">便宜模型繼承<span class="card__tag">STEP 3</span></h3>
+            <ul class="card__list">
+              <li>整份貼給便宜模型當 system prompt / Project 指示</li>
+              <li>或存成 skill，之後每個對話都自動帶著</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="usage__note reveal">
+          文件開頭就是三大法則：真相優先於安撫、真正的目標優先於字面要求、驗證過的才算數。
+        </p>
+        <p class="usage__note usage__note--teal reveal">
+          寫一次就能一直用。舊的 skill 和工作流也能翻新，跟它說「照這份文件更新」就好。
+        </p>
+
+        <div class="links reveal">
+          <a href="https://drive.google.com/drive/folders/1iATnWQtenTZ1f_H7XG2Bi9Kb0UwqaT_4?usp=sharing" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            交接文件完整版＋生存包 PDF（Google Drive）
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S7 · 做法② 10-80-10 ===== -->
     <section class="slide slide--wide" id="s7" data-index="7">
       <div class="slide__inner">
         <header class="head reveal">
           <span class="head__num">07 <i>/ 07</i></span>
-          <h2 class="head__title">技巧③ 10-80-10 法則</h2>
+          <h2 class="head__title">做法② 10-80-10：只在關鍵 10% 用最強模型</h2>
           <p class="head__sub">把任務切三段，讓對的模型（和對的人）做對的事</p>
         </header>
 
@@ -359,16 +320,23 @@
         </div>
 
         <p class="usage__note reveal">
-          為什麼：最強模型的額度<b>又貴又嚴</b>，全程參與會瞬間耗盡——好鋼要用在刀刃上。
+          為什麼這樣切：最強模型全程參與，額度瞬間就沒了。規劃跟審查才是它真正改變結果的地方。
         </p>
         <p class="usage__note usage__note--teal reveal">
-          實例：半夜讓便宜模型寫功能，早上用最強模型 code review——它抓得出「強制登出可能導致資料外洩」這種深層問題。
+          實例：半夜讓便宜模型寫功能，早上用最強模型 code review，它抓出了「強制登出可能導致資料外洩」這種深層問題。
         </p>
+
+        <div class="links reveal">
+          <a href="https://drive.google.com/drive/folders/1iATnWQtenTZ1f_H7XG2Bi9Kb0UwqaT_4?usp=sharing" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            原文與 10-80-10 框架 PDF（Google Drive）
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20260712d" defer></script>
 </body>
 </html>

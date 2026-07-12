@@ -371,8 +371,9 @@ code {
 /* ============================================================
    進場動畫
    ============================================================ */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.slide.is-active .reveal { opacity: 1; transform: none; }
+/* 初始隱藏只在 JS 啟動後生效（html.js 由 app.js 加上），避免腳本失效時整頁空白 */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .slide.is-active .reveal { opacity: 1; transform: none; }
 /* 依序延遲 */
 .slide.is-active .reveal:nth-child(1) { transition-delay: .05s; }
 .slide.is-active .reveal:nth-child(2) { transition-delay: .12s; }
@@ -441,6 +442,32 @@ a:focus-visible, .dots__item:focus-visible {
 .ps--compact .ps__title { font-size: 1rem; }
 .ps--compact .ps__desc { font-size: .88rem; margin-top: .35rem; }
 .ps--compact .ps__list li { font-size: .9rem; }
+
+/* --- 資源連結（膠囊） --- */
+.links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; position: relative; z-index: 1; }
+.links a {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .88rem; font-weight: 600; text-decoration: none;
+  color: var(--indigo-soft); background: rgba(99, 102, 241, .1);
+  border: 1px solid rgba(99, 102, 241, .32); border-radius: 999px;
+  padding: .42rem 1rem;
+  transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.links a:hover { background: rgba(99, 102, 241, .22); border-color: rgba(129, 140, 248, .6); transform: translateY(-2px); }
+.links a svg { width: 14px; height: 14px; flex: none; }
+.bigshot figcaption {
+  position: absolute; right: 1rem; bottom: .6rem;
+  font-size: .72rem; color: var(--text-mute); letter-spacing: .03em;
+}
+
+/* --- S4：認知邊界（NotebookLM 投影片節錄圖） --- */
+.bigshot { display: flex; justify-content: center; position: relative; z-index: 1; }
+.bigshot img {
+  width: 100%; max-width: 1200px; max-height: 70vh; object-fit: contain;
+  border-radius: 14px; border: 1px solid var(--border-str);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .65);
+  background: #0b0e14;
+}
 
 /* --- 技巧②：/goal 五大提示詞元素 --- */
 .grid--5 { grid-template-columns: repeat(5, 1fr); }
@@ -559,4 +586,6 @@ a:focus-visible, .dots__item:focus-visible {
   .flow .card__list { margin-top: .3rem; }
 
   .hero__meta { margin-top: 1.6rem; }
+
+  .bigshot img { max-height: 66vh; }
 }
